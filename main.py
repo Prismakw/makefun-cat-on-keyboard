@@ -1,4 +1,4 @@
-"""Regenerate entry.png (1200x900) and print entry.txt."""
+"""Write the entry picture to /output/entry.png (1024x768) and print entry.txt."""
 import os
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -16,6 +16,8 @@ def cat_image(path):
     d.rounded_rectangle([760,60,1140,260],20,fill=(30,35,45))
     d.text((790,90),"delete prod?",font=font(34),fill=(120,255,170))
     d.text((790,150),"> paw_print_detected",font=font(24,False),fill=(200,210,220))
+    d.text((790,195),"asdf;;;; qwertyuiop",font=font(26),fill=(255,210,90))
+    d.text((790,228),"zzzzzz 1111111111",font=font(24,False),fill=(200,210,220))
     # keyboard
     d.rounded_rectangle([120,520,1080,820],30,fill=(25,25,30))
     for r in range(3):
@@ -56,9 +58,15 @@ def cat_image(path):
     d.polygon([(430,170),(500,170),(470,230)],fill=(255,255,255),outline=(30,30,30))
     d.text((65,60),"I HAVE NEVER SEEN",font=font(36),fill=(20,20,20))
     d.text((65,105),"THIS KEYBOARD BEFORE.",font=font(36),fill=(20,20,20))
-    img.save(path)
+    img = img.resize((1024, 768), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, optimize=True)
 
 
 if __name__=="__main__":
-    cat_image(Path("entry.png"))
+    out = Path("/output/entry.png")
+    try:
+        cat_image(out)
+    except OSError:
+        cat_image(Path("entry.png"))
     print(Path("entry.txt").read_text())
